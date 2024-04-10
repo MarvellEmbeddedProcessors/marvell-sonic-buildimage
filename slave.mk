@@ -256,6 +256,10 @@ ifeq ($(SONIC_INCLUDE_STP),y)
 INCLUDE_STP = y
 endif
 
+ifeq ($(SONIC_INCLUDE_PAC),y)
+INCLUDE_PAC = y
+endif
+
 ifneq ($(SONIC_INCLUDE_TEAMD),)
 override INCLUDE_TEAMD = $(SONIC_INCLUDE_TEAMD)
 endif
@@ -507,6 +511,7 @@ $(info "INCLUDE_VS_DASH_SAI"             : "$(INCLUDE_VS_DASH_SAI)")
 $(info "INCLUDE_KUBERNETES"              : "$(INCLUDE_KUBERNETES)")
 $(info "INCLUDE_KUBERNETES_MASTER"       : "$(INCLUDE_KUBERNETES_MASTER)")
 $(info "INCLUDE_MACSEC"                  : "$(INCLUDE_MACSEC)")
+$(info "INCLUDE_PAC"                  : "$(INCLUDE_PAC)")
 $(info "INCLUDE_MUX"                     : "$(INCLUDE_MUX)")
 $(info "INCLUDE_TEAMD"                   : "$(INCLUDE_TEAMD)")
 $(info "INCLUDE_DASH_HA"                 : "$(INCLUDE_DASH_HA)")
@@ -1670,6 +1675,7 @@ $(addprefix $(TARGET_PATH)/, $(SONIC_INSTALLERS)) : $(TARGET_PATH)/% : \
 	export enable_asan="$(ENABLE_ASAN)"
 	export include_macsec="$(INCLUDE_MACSEC)"
 	export include_dhcp_relay="$(INCLUDE_DHCP_RELAY)"
+	export include_pac="$(INCLUDE_PAC)"
 	export include_dhcp_server="$(INCLUDE_DHCP_SERVER)"
 	export include_mgmt_framework="$(INCLUDE_MGMT_FRAMEWORK)"
 	export include_iccpd="$(INCLUDE_ICCPD)"
