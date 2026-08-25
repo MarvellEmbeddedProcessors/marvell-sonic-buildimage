@@ -245,6 +245,8 @@ void* fpinfraTask(void * nimPtr) {
     } catch (const exception &e) {
         SWSS_LOG_ERROR("Run-Time error: %s", e.what());
     }
+
+    return NULL;
 }
 
 // Glabal variable used to protect against multiple invocation of fpinfraInit()

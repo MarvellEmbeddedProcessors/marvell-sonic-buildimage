@@ -2206,9 +2206,6 @@ RC_t   nimCmgrNewIntfChangeCallback(uint32 unit, uint32 slot, uint32 port,
   /* pIfaceSpeedDescr: "<port speed>" */
    char8               pIfaceSpeedDescr[ NIM_INTF_SPEED_DESCR_SIZE]; 
   
-  /* workBuffer: "Unit: <unit> Slot: <slot> Port: <port>" */
-   char8               workBuffer[ NIM_INTF_DESCR_SIZE]; 
-
   /* workBuffer1: "<unit>/<slot>/<port>" */
    char8               workBuffer1[ NIM_USP_DESCR_SIZE]; 
 
@@ -2240,7 +2237,6 @@ RC_t   nimCmgrNewIntfChangeCallback(uint32 unit, uint32 slot, uint32 port,
   pRequest.pIntfIdInfo  = &pIntfIdInfo;
   pRequest.pCreateInfo  = &eventInfo;
 
-  memset(workBuffer, 0, sizeof(workBuffer));
   memset(workBuffer1, 0, sizeof(workBuffer1));
   memset(pIfaceSpeedDescr, 0, sizeof(pIfaceSpeedDescr));
   
@@ -2342,17 +2338,14 @@ RC_t   nimCmgrNewIntfChangeCallback(uint32 unit, uint32 slot, uint32 port,
       }
 
       pIntfIdInfo.type =  PHYSICAL_INTF;
-      snprintf (workBuffer, sizeof(workBuffer), "%s %d %s %d",
-                "Slot:", slot, "Port:", port);
-
       snprintf (pIntfDescr.ifName, sizeof(pIntfDescr.ifName), "%d/%d",
                 slot, port);
 
       osapiSnprintf (workBuffer1, sizeof(workBuffer1), "%d/%d",
                      slot, port);
 
-      snprintf (pIntfDescr.ifDescr, sizeof(pIntfDescr.ifDescr), "%s %s",
-                workBuffer, pIfaceSpeed);
+      snprintf (pIntfDescr.ifDescr, sizeof(pIntfDescr.ifDescr), "Slot: %d Port: %d %s",
+                slot, port, pIfaceSpeed);
 
       osapiSnprintf (pIntfDescr.ifLongName, sizeof(pIntfDescr.ifLongName), "%s %s",
                      pIfaceSpeedDescr, workBuffer1);

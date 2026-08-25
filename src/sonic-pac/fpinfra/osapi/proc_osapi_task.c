@@ -89,7 +89,7 @@ void *proc_osapi_task_wrapper(void *arg)
 * @end
 *
 *************************************************************************/
-void * osapiTaskCreate(char *task_name,
+void * osapiTaskCreate(const char *task_name,
                        void *task_entry,
                        unsigned int argc,
                        void *argv,

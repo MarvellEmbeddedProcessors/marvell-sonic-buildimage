@@ -330,7 +330,7 @@ RC_t osapiSetsockopt(uint32 targetSocket,uint32 level,uint32 optname,
      case  SO_SNDBUF:
        {
     FILE *max_wmem_fp;
-    char buf[11];
+    char buf[12];
     int cur_max_wmem = 0, requested_wmem;
 
     max_wmem_fp = fopen("/proc/sys/net/core/wmem_max", "r");
@@ -341,7 +341,7 @@ RC_t osapiSetsockopt(uint32 targetSocket,uint32 level,uint32 optname,
       fclose(max_wmem_fp);
       if (requested_wmem > cur_max_wmem)
       {
-        snprintf(buf, 10, "%d", requested_wmem);
+        snprintf(buf, sizeof(buf), "%d", requested_wmem);
         osapi_proc_set("/proc/sys/net/core/wmem_max", buf);
       }
     }
@@ -352,7 +352,7 @@ RC_t osapiSetsockopt(uint32 targetSocket,uint32 level,uint32 optname,
      case  SO_RCVBUF:
        {
     FILE *max_rmem_fp;
-    char buf[11];
+    char buf[12];
     int cur_max_rmem = 0, requested_rmem;
 
     max_rmem_fp = fopen("/proc/sys/net/core/rmem_max", "r");
@@ -362,7 +362,7 @@ RC_t osapiSetsockopt(uint32 targetSocket,uint32 level,uint32 optname,
       if(0 > fscanf(max_rmem_fp, "%d", &cur_max_rmem)){}
       fclose(max_rmem_fp);
       if (requested_rmem > cur_max_rmem) {
-        snprintf(buf, 10, "%d", requested_rmem);
+        snprintf(buf, sizeof(buf), "%d", requested_rmem);
         osapi_proc_set("/proc/sys/net/core/rmem_max", buf);
       }
     }

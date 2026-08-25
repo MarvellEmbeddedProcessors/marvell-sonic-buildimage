@@ -275,7 +275,7 @@ EXT_API void     osapiSleepMSec( uint32 msec);
 * @end
 *
 *************************************************************************/
-EXT_API void * osapiTaskCreate( char8 *task_name,
+EXT_API void * osapiTaskCreate( const char8 *task_name,
                                 void *task_entry,
                                 uint32 argc,
                                 /*@null@*/void *argv,

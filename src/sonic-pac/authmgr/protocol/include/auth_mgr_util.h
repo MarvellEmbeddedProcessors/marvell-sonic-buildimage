@@ -50,7 +50,7 @@ extern "C" {
   }
 
 #define AUTHMGR_PRINT_MAC_ADDR(mac_addr)({                                   \
-         uchar8 __maddr[32] = {'\0'};                                      \
+         static __thread uchar8 __maddr[32] = {'\0'};                       \
         snprintf(__maddr, sizeof(__maddr), " %02X:%02X:%02X:%02X:%02X:%02X", \
                  (unsigned char)mac_addr[0], (unsigned char)mac_addr[1],     \
                  (unsigned char)mac_addr[2], (unsigned char)mac_addr[3],     \
