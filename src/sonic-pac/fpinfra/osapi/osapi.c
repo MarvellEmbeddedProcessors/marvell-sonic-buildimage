@@ -413,12 +413,8 @@ RC_t osapiUTCTimeGet( clocktime * ct)
   struct timeval tv;
 
   memset (&tv, 0, sizeof (tv));
-  gettimeofday(&tv,NULL);
-  ct->seconds = tv.tv_sec; /* local time as per the configured timezone */
-  tzset(); /* Read timezone information in kernel */
-#if !defined(PC_LINUX_HOST) || defined( CHIP_LINE)
-  ct->seconds += timezone; /* Adjust local time to UTC */
-#endif /* defined PC_LINUX_HOST && !defined  CHIP_LINE */
-  ct->nanoseconds = tv.tv_usec * 1000; /* usec to nsec conversion */ 
+  gettimeofday(&tv, NULL);
+  ct->seconds     = tv.tv_sec;          /* gettimeofday() already returns UTC (seconds since the Unix epoch) */
+  ct->nanoseconds = tv.tv_usec * 1000;  /* usec to nsec conversion */
   return  SUCCESS;
 }
