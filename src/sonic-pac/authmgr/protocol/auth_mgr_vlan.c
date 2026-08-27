@@ -162,6 +162,23 @@ RC_t authmgrVlanParticipationSet (uint32 physPort, uint32 vlanId,  BOOL isSelfAc
 	  "\nSetting Vlan Membership for port -%s and Vlan %d\n",
 	  authmgrIntfIfNameGet(physPort), vlanId);
 
+  /* If the port is already a member of this VLAN (e.g. it was statically
+     configured, or a previous auth/reauth cycle already added it),
+     re-asserting membership via pacCfgVlanMemberAdd() causes vlanmgrd to
+     perform a remove-then-re-add cycle on the port. authmgr's own VLAN
+     port-delete event handler then misinterprets that self-inflicted
+     churn as an external removal and deauthenticates the client that
+     was just authorized. Skip the redundant add to avoid this. */
+  if ((physPort <  AUTHMGR_INTF_MAX_COUNT) &&
+      VLAN_ISMASKBITSET (authmgrVlanCfgDb->portVlanDb[physPort].vlanMask, vlanId))
+  {
+    AUTHMGR_EVENT_TRACE (AUTHMGR_TRACE_PORT_STATUS, physPort,
+        "\nPort -%s is already a member of Vlan %d, skipping redundant add\n",
+        authmgrIntfIfNameGet(physPort), vlanId);
+    authmgrCB->globalInfo->authmgrPortInfo[physPort].authVlan = vlanId;
+    return  ALREADY_CONFIGURED;
+  }
+
   if (nimGetIntfName(physPort,  ALIASNAME, ifName) ==  SUCCESS)
   {
 	if ( AUTHMGR_MULTI_HOST_MODE ==
