@@ -25,6 +25,8 @@ COPY ["start.sh", "/usr/bin/"]
 COPY ["supervisord.conf", "/etc/supervisor/conf.d/"]
 COPY ["critical_processes", "/etc/supervisor"]
 
+RUN chmod +x /usr/bin/start.sh
+
 #labels for yang
 #LABEL com.azure.sonic.yang-module.sonic-pac="/usr/local/yang-models/sonic-pac.yang"
 

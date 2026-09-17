@@ -32,6 +32,7 @@ endif
 $(DOCKER_PAC)_CONTAINER_NAME = pac
 $(DOCKER_PAC)_RUN_OPT += --privileged -t
 $(DOCKER_PAC)_RUN_OPT += -v /etc/sonic:/etc/sonic:ro
+$(DOCKER_PAC)_RUN_OPT += -v /etc:/host_etc:ro
 $(DOCKER_PAC)_RUN_OPT += -v /etc/localtime:/etc/localtime:ro
 $(DOCKER_PAC)_RUN_OPT += -v /host/warmboot:/var/warmboot
 
