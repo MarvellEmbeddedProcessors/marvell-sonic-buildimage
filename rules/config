@@ -354,7 +354,7 @@ ENABLE_AUTO_TECH_SUPPORT = y
 ENABLE_NATIVE_WRITE = y
 
 # INCLUDE_PAC - build docker-pac for pac support
-INCLUDE_PAC = y
+INCLUDE_PAC = n
 
 # INCLUDE_GBSYNCD - build docker-gbsyncd-* for gearbox support
 INCLUDE_GBSYNCD ?= y

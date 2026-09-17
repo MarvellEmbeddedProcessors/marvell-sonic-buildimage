@@ -36,8 +36,5 @@ $(DOCKER_PAC)_RUN_OPT += -v /etc:/host_etc:ro
 $(DOCKER_PAC)_RUN_OPT += -v /etc/localtime:/etc/localtime:ro
 $(DOCKER_PAC)_RUN_OPT += -v /host/warmboot:/var/warmboot
 
-#$(DOCKER_PAC)_BASE_IMAGE_FILES += psample:/usr/bin/psample
-#$(DOCKER_PAC)_BASE_IMAGE_FILES += sflowtool:/usr/bin/sflowtool
-
 SONIC_BOOKWORM_DOCKERS += $(DOCKER_PAC)
 SONIC_BOOKWORM_DBG_DOCKERS += $(DOCKER_PAC_DBG)

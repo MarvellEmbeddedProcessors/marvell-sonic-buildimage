@@ -2206,8 +2206,8 @@ RC_t   nimCmgrNewIntfChangeCallback(uint32 unit, uint32 slot, uint32 port,
   /* pIfaceSpeedDescr: "<port speed>" */
    char8               pIfaceSpeedDescr[ NIM_INTF_SPEED_DESCR_SIZE]; 
   
-  /* workBuffer1: "<unit>/<slot>/<port>" */
-   char8               workBuffer1[ NIM_USP_DESCR_SIZE]; 
+  /* workBuffer: "<unit>/<slot>/<port>" */
+   char8               workBuffer[ NIM_USP_DESCR_SIZE]; 
 
   nimConfigID_t          pIntfIdInfo;  /* unique interface specification info */
   nimIntfDescr_t         pIntfDescr;   /* unique interface descriptor  info */
@@ -2237,7 +2237,7 @@ RC_t   nimCmgrNewIntfChangeCallback(uint32 unit, uint32 slot, uint32 port,
   pRequest.pIntfIdInfo  = &pIntfIdInfo;
   pRequest.pCreateInfo  = &eventInfo;
 
-  memset(workBuffer1, 0, sizeof(workBuffer1));
+  memset(workBuffer, 0, sizeof(workBuffer));
   memset(pIfaceSpeedDescr, 0, sizeof(pIfaceSpeedDescr));
   
   switch (portData->type)
@@ -2341,14 +2341,14 @@ RC_t   nimCmgrNewIntfChangeCallback(uint32 unit, uint32 slot, uint32 port,
       snprintf (pIntfDescr.ifName, sizeof(pIntfDescr.ifName), "%d/%d",
                 slot, port);
 
-      osapiSnprintf (workBuffer1, sizeof(workBuffer1), "%d/%d",
+      osapiSnprintf (workBuffer, sizeof(workBuffer), "%d/%d",
                      slot, port);
 
       snprintf (pIntfDescr.ifDescr, sizeof(pIntfDescr.ifDescr), "Slot: %d Port: %d %s",
                 slot, port, pIfaceSpeed);
 
       osapiSnprintf (pIntfDescr.ifLongName, sizeof(pIntfDescr.ifLongName), "%s %s",
-                     pIfaceSpeedDescr, workBuffer1);
+                     pIfaceSpeedDescr, workBuffer);
       break;
 
     case  IANA_L2_VLAN:
