@@ -241,9 +241,9 @@ void sysapiNetMbufFreeTrack(  netBufHandle netMbufHandle, const  char8 *file, ui
 {
   SYSAPI_NET_MBUF_HEADER_t  *header;
 #if  FEAT_CPUSTATS
-  uint32 headNext =  NULL;
-  uint32 traceIndex =  NULL;
-  uint32 currentStep =  NULL;
+  uint32 headNext =  0;
+  uint32 traceIndex =  0;
+  uint32 currentStep =  0;
 #endif /*  FEAT_CPUSTATS */
 
   header = (SYSAPI_NET_MBUF_HEADER_t *) netMbufHandle;

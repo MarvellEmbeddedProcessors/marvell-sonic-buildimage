@@ -513,7 +513,7 @@ int read_from_connection(int socket, char *buf, unsigned int buf_len,
 		AUTHMGR_EVENT_TRACE (AUTHMGR_TRACE_CLIENT, 0, 
              "fd: %d Let's try to recv() %zd bytes... ", socket, len_to_receive);
 		
-        received_count = recv(socket, buf_ptr, len_to_receive, NULL);
+        received_count = recv(socket, buf_ptr, len_to_receive, 0);
 		
         if (received_count < 0) {
 			if (errno == EAGAIN || errno == EWOULDBLOCK) {
@@ -816,7 +816,7 @@ int authmgrMabDataSend(mab_pac_cmd_t *req, char *resp, unsigned int *len)
 	fd,  sizeof(mab_pac_cmd_t), req->cmd);
 
   /* read the resp */
-    rc = recv(fd, resp, *len, NULL);
+    rc = recv(fd, resp, *len, 0);
 
     *len = 0;
     if (rc)
