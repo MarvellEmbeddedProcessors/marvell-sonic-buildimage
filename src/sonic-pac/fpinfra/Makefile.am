@@ -40,4 +40,4 @@ libfpinfra_la_SOURCES = osapi/osapi.c \
 #AM_CPPFLAGS  = -I$(top_srcdir)/inc
 DBGFLAGS = -ggdb -DDEBUG
 AM_CPPFLAGS  = -Iinc -I $(top_srcdir) -I/usr/include/libnl3 -I/usr/include/swss $(DBGFLAGS) $(SONIC_COMMON_CFLAGS)
-AM_LDFLAGS = -lnl-3 -lrt -pthread $(SONIC_COMMON_LDFLAGS) -lelf $(LIBNL_LIBS) -Wl,-Bsymbolic
+AM_LDFLAGS = -lnl-3 -lrt -pthread $(SONIC_COMMON_LDFLAGS) $(LIBNL_LIBS) -Wl,-Bsymbolic

@@ -18,4 +18,4 @@ hostapdmgrd_SOURCES = hostapdmgr_main.cpp $(sonic_wpa_supp_path)/src/common/wpa_
 
 hostapdmgrd_CPPFLAGS = $(DBGFLAGS) $(AM_CFLAGS) $(SONIC_COMMON_CFLAGS) -DCONFIG_CTRL_IFACE -DCONFIG_CTRL_IFACE_UNIX -DCONFIG_SONIC_HOSTAPD
 
-AM_LDFLAGS = -lswsscommon -lnl-3 -lnl-route-3 -lhiredis -lelf $(LIBNL_LIBS) $(SONIC_COMMON_LDFLAGS)
+AM_LDFLAGS = -lswsscommon -lnl-3 -lnl-route-3 -lhiredis $(LIBNL_LIBS) $(SONIC_COMMON_LDFLAGS)

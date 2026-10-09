@@ -49,13 +49,19 @@ extern "C" {
     return  FAILURE; \
   }
 
+/* Rotating bufferpool avoid aliasing on multiple calls in one log statement. */
+#define AUTHMGR_PRINT_MAC_ADDR_NUM_BUFS 4
 #define AUTHMGR_PRINT_MAC_ADDR(mac_addr)({                                   \
-         static __thread uchar8 __maddr[32] = {'\0'};                       \
-        snprintf(__maddr, sizeof(__maddr), " %02X:%02X:%02X:%02X:%02X:%02X", \
+         static __thread uchar8 __maddr[AUTHMGR_PRINT_MAC_ADDR_NUM_BUFS][32];\
+         static __thread uint32 __maddr_idx = 0;                             \
+         uchar8 *__maddr_buf = __maddr[__maddr_idx];                         \
+         __maddr_idx = (__maddr_idx + 1) % AUTHMGR_PRINT_MAC_ADDR_NUM_BUFS;  \
+        snprintf((char8 *)__maddr_buf, sizeof(__maddr[0]),                   \
+                 " %02X:%02X:%02X:%02X:%02X:%02X",                           \
                  (unsigned char)mac_addr[0], (unsigned char)mac_addr[1],     \
                  (unsigned char)mac_addr[2], (unsigned char)mac_addr[3],     \
                  (unsigned char)mac_addr[4], (unsigned char)mac_addr[5] );   \
-        __maddr;  \
+        __maddr_buf;  \
     })
  
 /*********************************************************************
