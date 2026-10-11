@@ -243,12 +243,9 @@ bool PacMgr::doPacPortTableSetTask(const KeyOpFieldsValuesTuple & t, uint32 & in
         }
         if (field == "reauth_enable")
         {
-            /* ConfigDB serializes native Python bools as "True"/"False"
-               (capitalized), not "true"/"false". Accept both so this
-               field isn't silently dropped as "invalid". */
-            if(value == "true" || value == "True")
+            if(value == "true")
                pacPortConfigCache.reauth_enable =  TRUE;
-            else if(value == "false" || value == "False")
+            else if(value == "false")
                pacPortConfigCache.reauth_enable =  FALSE;
             else {
                SWSS_LOG_WARN("Invalid value received for reauth enable: %s", value.c_str());
@@ -264,12 +261,9 @@ bool PacMgr::doPacPortTableSetTask(const KeyOpFieldsValuesTuple & t, uint32 & in
             }
             if (field == "reauth_period_from_server")
             {
-                /* ConfigDB serializes native Python bools as "True"/"False"
-                   (capitalized), not "true"/"false". Accept both so this
-                   field isn't silently dropped as "invalid". */
-                if(value == "true" || value == "True")
+                if(value == "true")
                    pacPortConfigCache.reauth_period_from_server =  TRUE;
-                else if(value == "false" || value == "False")
+                else if(value == "false")
                    pacPortConfigCache.reauth_period_from_server =  FALSE;
                 else {
                    SWSS_LOG_WARN("Invalid option received for reauth period from server: %s", value.c_str());
