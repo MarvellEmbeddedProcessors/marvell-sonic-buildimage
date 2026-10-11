@@ -211,6 +211,7 @@ void utilsFilenameStrip( char8 **fullPath)
  char8 *osapiStrncpySafe( char8 *dest, const  char8 *src, uint32 n)
 {
    char8      *retptr = dest;
+   uint32      copyLen;
 
   /* don't copy anything if there is no dest location */
   if (dest ==  NULLPTR)
@@ -228,8 +229,9 @@ void utilsFilenameStrip( char8 **fullPath)
  
   if (n > 0)
   {
-    memcpy(dest, src, n);
-    *(dest+n-1) =  EOS;
+    copyLen = strnlen(src, n - 1);
+    memcpy(dest, src, copyLen);
+    memset(dest + copyLen,  EOS, n - copyLen);
   }
 
   return retptr;
