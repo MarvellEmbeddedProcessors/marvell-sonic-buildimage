@@ -20,6 +20,10 @@ module sonic-mgmt_interface {
     description
         "Out-of-band management interface (eth0) IP addressing and gateway configuration";
 
+    revision 2026-10-26 {
+        description "Add secondary leaf; gwaddr is optional";
+    }
+
     revision 2021-04-07 {
         description "First revision";
     }
@@ -45,7 +49,7 @@ module sonic-mgmt_interface {
 
                 leaf ip_prefix {
                     description "IPv4 or IPv6 address with prefix length for the management interface";
-                    must "(contains(current(), ':') and contains(../gwaddr, ':')) or (contains(current(), '.') and contains(../gwaddr, '.'))";
+                    must "not(../gwaddr) or (contains(current(), ':') and contains(../gwaddr, ':')) or (contains(current(), '.') and contains(../gwaddr, '.'))";
                     type stypes:sonic-ip-prefix;
                 }
 
@@ -53,6 +57,11 @@ module sonic-mgmt_interface {
                     description "Default gateway IP address for the management interface";
                     must "(contains(current(), ':') and contains(../ip_prefix, ':')) or (contains(current(), '.') and contains(../ip_prefix, '.'))";
                     type inet:ip-address;
+                }
+
+                leaf secondary {
+                    description "Optional field to specify if the prefix is a secondary address; it uses the gateway of the primary address of the same family";
+                    type boolean;
                 }
 
                 leaf-list forced_mgmt_routes {

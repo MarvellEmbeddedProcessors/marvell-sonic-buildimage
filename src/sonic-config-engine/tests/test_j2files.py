@@ -23,6 +23,9 @@ class TestJ2Files(TestCase):
         self.t0_minigraph = os.path.join(self.test_dir, 't0-sample-graph.xml')
         self.t0_minigraph_syslog = os.path.join(self.test_dir, 't0-sample-graph-syslog.xml')
         self.syslog_server_vrf = os.path.join(self.test_dir, 'syslog-server-vrf.json')
+        self.mgmt_secondary = os.path.join(self.test_dir, 'mgmt-secondary.json')
+        self.mgmt_secondary_vrf = os.path.join(self.test_dir, 'mgmt-secondary-vrf.json')
+        self.mgmt_secondary_only = os.path.join(self.test_dir, 'mgmt-secondary-only.json')
         self.t0_minigraph_secondary_subnets = os.path.join(self.test_dir, 't0-sample-graph-secondary-subnets.xml')
         self.t0_minigraph_common_dhcp_relay = os.path.join(self.test_dir, 't0-sample-graph-common-dhcp-relay.xml')
         self.t0_mvrf_minigraph = os.path.join(self.test_dir, 't0-sample-graph-mvrf.xml')
@@ -161,6 +164,22 @@ class TestJ2Files(TestCase):
         argument = ['-m', self.t0_minigraph_mgmt31, '-p', self.t0_port_config, '-a', '{\"hwaddr\":\"e4:1d:2d:a5:f3:ad\"}', '-t', interfaces_template]
         self.run_script(argument, output_file=self.output_file)
         self.assertTrue(utils.cmp(os.path.join(self.test_dir, 'sample_output', utils.PYvX_DIR, 'interfaces_mgmt31'), self.output_file), self.output_file)
+
+        # MGMT_INTERFACE: IPv4 primary with secondaries in the same and in another subnet,
+        # IPv6 primary without gwaddr with an IPv6 secondary
+        argument = ['-j', self.mgmt_secondary, '-t', interfaces_template]
+        self.run_script(argument, output_file=self.output_file)
+        self.assertTrue(utils.cmp(os.path.join(self.test_dir, 'sample_output', utils.PYvX_DIR, 'interfaces_mgmt_secondary'), self.output_file), self.output_file)
+
+        # MGMT_INTERFACE: IPv4/IPv6 primaries with secondaries, mgmt VRF enabled
+        argument = ['-j', self.mgmt_secondary_vrf, '-t', interfaces_template]
+        self.run_script(argument, output_file=self.output_file)
+        self.assertTrue(utils.cmp(os.path.join(self.test_dir, 'sample_output', utils.PYvX_DIR, 'interfaces_mgmt_secondary_vrf'), self.output_file), self.output_file)
+
+        # MGMT_INTERFACE: secondaries without a primary, the first secondary of each family is promoted
+        argument = ['-j', self.mgmt_secondary_only, '-t', interfaces_template]
+        self.run_script(argument, output_file=self.output_file)
+        self.assertTrue(utils.cmp(os.path.join(self.test_dir, 'sample_output', utils.PYvX_DIR, 'interfaces_mgmt_secondary_only'), self.output_file), self.output_file)
 
         # ZTP disabled, no MGMT_INTERFACE defined
         argument = ['-m', self.t0_minigraph_nomgmt, '-p', self.t0_port_config, '-a', '{\"hwaddr\":\"e4:1d:2d:a5:f3:ad\"}', '-t', interfaces_template]

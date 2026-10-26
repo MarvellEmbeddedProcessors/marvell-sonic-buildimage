@@ -1,0 +1,58 @@
+From: Haripriya
+Subject: [hostcfgd] Reconfigure eth0 on MGMT_INTERFACE add/remove without gwaddr
+
+A delete and an add without gwaddr both reach MgmtIfaceCfg with empty
+data, so the change check never fired and interfaces-config was not
+restarted (address could not be replaced/removed). Always restart on
+DEL; on SET compare key presence as well as the field values. The cache
+is updated only after a successful restart, so a failed restart is
+retried on the next event.
+
+diff --git a/scripts/hostcfgd b/scripts/hostcfgd
+--- a/scripts/hostcfgd
++++ b/scripts/hostcfgd
+@@ -1623,24 +1623,32 @@ class MgmtIfaceCfg(object):
+         syslog.syslog(syslog.LOG_DEBUG,
+                       f'Initial mgmt VRF state: {self.mgmt_vrf_enabled}')
+ 
+-    def update_mgmt_iface(self, iface, key, data):
++    def update_mgmt_iface(self, iface, key, data, op='SET'):
+         """Handle update management interface config
+         """
+         syslog.syslog(syslog.LOG_DEBUG, 'MgmtIfaceCfg: mgmt iface update')
+ 
++        # A delete and an add without gwaddr both arrive with empty data, so
++        # always restart on DEL; on SET compare key presence and field values.
++        changed = (op == 'DEL' or key not in self.iface_config_data or
++                   data != self.iface_config_data[key])
++
+         # Restart management interface service when config was changed
+-        if data != self.iface_config_data.get(key):
++        if changed:
+             cfg = {key: data}
+             syslog.syslog(syslog.LOG_INFO, f'MgmtIfaceCfg: Set new interface '
+                                            f'config {cfg} for {iface}')
+             try:
+                 run_cmd(['sudo', 'systemctl', 'restart', 'interfaces-config'], True, True)
+             except subprocess.CalledProcessError:
+                 syslog.syslog(syslog.LOG_ERR, f'Failed to restart management '
+                               'interface services')
+                 return
+ 
+-            self.iface_config_data[key] = data
++            if op == 'DEL':
++                self.iface_config_data.pop(key, None)
++            else:
++                self.iface_config_data[key] = data
+ 
+     def update_mgmt_vrf(self, data):
+         """Handle update management VRF state
+@@ -2347,7 +2355,7 @@ class HostConfigDaemon:
+         mgmt_intf_name = self.__get_intf_name(key)
+         self.aaacfg.handle_radius_source_intf_ip_chg(mgmt_intf_name)
+         self.aaacfg.handle_radius_nas_ip_chg(mgmt_intf_name)
+-        self.mgmtifacecfg.update_mgmt_iface(mgmt_intf_name, key, data)
++        self.mgmtifacecfg.update_mgmt_iface(mgmt_intf_name, key, data, op)
+ 
+     def mgmt_vrf_handler(self, key, op, data):
+         self.mgmtifacecfg.update_mgmt_vrf(data)

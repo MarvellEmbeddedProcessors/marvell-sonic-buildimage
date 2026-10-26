@@ -1,0 +1,20 @@
+{
+    "MGMT_INTERFACE": {
+        "eth0|10.0.0.100/24": {
+            "gwaddr": "10.0.0.1"
+        },
+        "eth0|10.0.0.110/24": {
+            "secondary": "true"
+        },
+        "eth0|10.1.0.5/24": {
+            "secondary": "true"
+        },
+        "eth0|10.1.0.6/24": {
+            "secondary": "true"
+        },
+        "eth0|2603:10e2:0:2902::8/64": {},
+        "eth0|2603:10e2:0:2902::9/64": {
+            "secondary": "true"
+        }
+    }
+}

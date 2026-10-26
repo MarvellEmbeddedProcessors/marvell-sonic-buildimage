@@ -1,0 +1,13 @@
+{
+    "MGMT_INTERFACE": {
+        "eth0|10.0.0.110/24": {
+            "secondary": "true"
+        },
+        "eth0|10.0.0.111/24": {
+            "secondary": "true"
+        },
+        "eth0|2603:10e2:0:2902::9/64": {
+            "secondary": "true"
+        }
+    }
+}
