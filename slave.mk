@@ -1793,6 +1793,9 @@ $(addprefix $(TARGET_PATH)/, $(SONIC_INSTALLERS)) : $(TARGET_PATH)/% : \
 	export enable_mux="$(ENABLE_MUX)"
 	export autorestart_mux="$(AUTORESTART_MUX)"
 	export delay_mux="$(DELAY_MUX)"
+	export enable_pac="$(ENABLE_PAC)"
+	export autorestart_pac="$(AUTORESTART_PAC)"
+	export delay_pac="$(DELAY_PAC)"
 	$(foreach docker, $($*_DOCKERS),\
 		export docker_image="$(docker)"
 		export docker_image_name="$(basename $(docker))"

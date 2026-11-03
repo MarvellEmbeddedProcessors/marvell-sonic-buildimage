@@ -110,3 +110,10 @@ INCLUDE_P4RT = n
 ENABLE_P4RT = n
 AUTORESTART_P4RT = n
 DELAY_P4RT = n
+
+# PAC (802.1X / MAB port access control): campus/access-layer feature, not
+# used in DC fabric; excluded.
+INCLUDE_PAC = n
+ENABLE_PAC = n
+AUTORESTART_PAC = n
+DELAY_PAC = n

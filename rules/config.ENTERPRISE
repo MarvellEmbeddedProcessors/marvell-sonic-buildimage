@@ -56,6 +56,14 @@ ENABLE_MACSEC = y
 AUTORESTART_MACSEC = y
 DELAY_MACSEC = n
 
+# PAC (802.1X / MAB port access control): typical access-layer enterprise
+# feature. Built in but not started on boot until enabled by the operator
+# (config feature state pac enabled).
+INCLUDE_PAC = y
+ENABLE_PAC = n
+AUTORESTART_PAC = y
+DELAY_PAC = y
+
 # LACP port-channels for uplink/downlink redundancy and IPv6 RA for host
 # auto-configuration are both common on modern enterprise LANs.
 INCLUDE_TEAMD = y

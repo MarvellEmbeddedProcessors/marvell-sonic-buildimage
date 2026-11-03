@@ -315,6 +315,15 @@ ENABLE_MUX ?= y
 AUTORESTART_MUX ?= y
 DELAY_MUX ?= n
 
+# INCLUDE_PAC - build docker-pac for Port Access Control (802.1X/MAB) support
+# Zero-regression default: not built. When built in (INCLUDE=y) it is still
+# disabled on boot until enabled at runtime with:
+#   config feature state pac enabled
+INCLUDE_PAC ?= n
+ENABLE_PAC ?= n
+AUTORESTART_PAC ?= y
+DELAY_PAC ?= y
+
 endif # SONIC_PROFILE
 
 # ENABLE_HOST_SERVICE_ON_START - enable sonic-host-server for mgmt-framework and/or
@@ -352,9 +361,6 @@ ENABLE_AUTO_TECH_SUPPORT = y
 
 # ENABLE_NATIVE_WRITE - Enable native write/config operations via the gNMI interface.
 ENABLE_NATIVE_WRITE = y
-
-# INCLUDE_PAC - build docker-pac for pac support
-INCLUDE_PAC = n
 
 # INCLUDE_GBSYNCD - build docker-gbsyncd-* for gearbox support
 INCLUDE_GBSYNCD ?= y
