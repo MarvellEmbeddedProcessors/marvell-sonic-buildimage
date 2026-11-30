@@ -31,6 +31,9 @@
 - **SONiC deployment profile** — Refer to [SONiC Deployment Profile HLD](https://github.com/sonic-net/SONiC/pull/2479).
   - **`sonic-buildimage`:** fixed inconsistencies with the build-time variables `INCLUDE_XXX`, `ENABLE_XXX` and `AUTORESTART_XXX`. 
     - Added the `ENTERPRISE` and `DATACENTER` profiles.
+- **PAC (Port Access Control)** — IEEE 802.1X and MAC Authentication Bypass (MAB) port authentication, available in the `docker-pac` container (not included in the default image and disabled at runtime by default):
+  - **`src/sonic-utilities`:** add the `config dot1x`, `config interface authentication`, `config interface dot1x`, and `config mab` commands, and the `show dot1x`, `show authentication`, and `show mab` commands.
+  - **`sonic-buildimage`:** add `docker-pac` and the PAC processes (`pacd`, `hostapdmgrd`, and `mabd`) to the build, add them to the `docker-pac` critical processes, update `start.sh` host DNS resolver and `/etc/localtime` handling, Trixie (GCC 14) build fixes, and `INCLUDE_PAC`, `ENABLE_PAC`, `AUTORESTART_PAC` and `DELAY_PAC` deployment profile support.
 - **ECN / WRED**:
   - **SAI:** fixed issues in SAI for ECN/WRED.
 
