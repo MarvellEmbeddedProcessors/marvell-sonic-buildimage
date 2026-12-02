@@ -1,7 +1,7 @@
 releases:
-  rls-02.202605.01_rc0:
+  rls-02.202605.01_rc1:
     release: "R2"
-    latest: false
+    latest: true
     marvell_sai: "8.20.0"
     ocp_sai: "SAI-1.18.1"
     ocp_sai_url: "https://github.com/opencomputeproject/SAI/releases/tag/v1.18.1"
@@ -9,7 +9,7 @@ releases:
 
   rls-01.202511.01:
     release: "R1"
-    latest: true
+    latest: false
     marvell_sai: "7.0.1"
     ocp_sai: "SAI-1.17.1"
     ocp_sai_url: "https://github.com/opencomputeproject/SAI/releases/tag/v1.17.1"
